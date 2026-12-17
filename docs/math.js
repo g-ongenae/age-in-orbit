@@ -125,6 +125,10 @@ export const categories = [
   ],
 ];
 
+function nextMatch(last, test) {
+  for (let year = last + 1; year <= 9999; year++) if (test(year)) return year;
+}
+
 export function mathYears(first, last) {
   const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
   return categories
@@ -132,7 +136,12 @@ export function mathYears(first, last) {
       title,
       description,
       years: years.filter(test),
+      test,
     }))
     .filter((group) => group.years.length >= 2)
+    .map(({ test, ...group }) => ({
+      ...group,
+      nextYear: nextMatch(last, test),
+    }))
     .sort((a, b) => b.years.length - a.years.length);
 }
