@@ -12,39 +12,12 @@ export const planets = {
 };
 export const day = 86400000;
 const boundaries = seasons.flat();
-export function prime(n) {
-  if (!Number.isInteger(n) || n < 2) return false;
-  for (let d = 2; d * d <= n; d++) if (n % d === 0) return false;
-  return true;
-}
-export function yearStats(first, last) {
-  const result = {
-    Leap: [],
-    Prime: [],
-    Safe: [],
-    Strong: [],
-    Twin: [],
-    "Prime-indexed": [],
-  };
-  let index = 0,
-    prev = 0;
-  for (let y = 2; y <= last; y++) {
-    if (y >= first && y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0))
-      result.Leap.push(y);
-    if (!prime(y)) continue;
-    index++;
-    if (y >= first) {
-      result.Prime.push(y);
-      if (prime((y - 1) / 2)) result.Safe.push(y);
-      let next = y + 1;
-      while (!prime(next)) next++;
-      if (2 * y > prev + next) result.Strong.push(y);
-      if (y - prev === 2 || next - y === 2) result.Twin.push(y);
-      if (prime(index)) result["Prime-indexed"].push(y);
-    }
-    prev = y;
+export function leapYears(first, last) {
+  let count = 0;
+  for (let y = first; y <= last; y++) {
+    if (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) count++;
   }
-  return result;
+  return count;
 }
 function shift(birth, months) {
   const m = birth.getMonth() + months,

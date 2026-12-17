@@ -34,12 +34,13 @@
           <button aria-pressed="false" data-view="space">
             <i data-icon="orbit"></i>Solar system
           </button>
-          <button aria-pressed="false" data-view="prime">
-            <i data-icon="hash"></i>Prime years
+          <button aria-pressed="false" data-view="math">
+            <i data-icon="hash"></i>Math years
           </button>
         </div>
         <button id="live" aria-label="Pause live updates">Live</button>
       </nav>
+      <p id="mathIntro" role="status" hidden></p>
       <section id="results" aria-label="Age breakdown"></section>
       <p id="note"></p>
     </main>
@@ -91,8 +92,10 @@
         relative to the stars.
       </p>
       <p>
-        Planetary ages divide elapsed time by average orbital periods. Leap and
-        prime counts include any part of a calendar year you lived in.
+        Planetary ages divide elapsed time by average orbital periods. Leap
+        years and Math years include your birth year and the current year. Math
+        years shows only categories with at least two matching years, starting
+        with the most frequent.
       </p>
       <form method="dialog"><button class="primary">Got it</button></form>
     </dialog>

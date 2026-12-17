@@ -1,5 +1,6 @@
+import { mathYears } from "./math.js";
 import "./sky.js";
-import { age, planets, yearStats } from "./age.js";
+import { age, planets, leapYears } from "./age.js";
 
 const $ = (id) => document.getElementById(id);
 const paths = {
@@ -36,13 +37,6 @@ const palette = [
   ["#dff2e9", "#23745d"],
   ["#fbe5e4", "#af4446"],
 ];
-const definitions = {
-  Prime: "Divisible only by 1 and itself.",
-  Safe: "Subtract 1 and halve it to get another prime.",
-  Strong: "Greater than the average of its two neighboring primes.",
-  Twin: "Another prime is exactly two years away.",
-  "Prime-indexed": "Its position in the list of primes is also prime.",
-};
 const fmt = (d) =>
   d.toLocaleDateString("en-US", {
     month: "long",
@@ -103,6 +97,8 @@ function render() {
   }
   previous = key;
   $("results").dataset.view = view;
+  $("mathIntro").hidden = view !== "math";
+  $("mathIntro").textContent = "";
   $("edit").classList.toggle("example", !saved);
   $("dateLabel").textContent = saved
     ? "Born " + fmt(birth)
@@ -119,7 +115,8 @@ function render() {
   $("summary").textContent = plural(a.years, "year");
   $("remainder").textContent =
     plural(a.months % 12, "month") + " and " + plural(a.days, "day");
-  const stats = yearStats(birth.getFullYear(), now.getFullYear());
+  const first = birth.getFullYear(),
+    last = now.getFullYear();
   let cards, note;
   if (view === "time") {
     cards = [
@@ -131,7 +128,7 @@ function render() {
       ["Months", "calendar", a.months],
       ["Moon orbits", "moon", Math.floor(s / 86400 / 27.3217)],
       ["Seasons started", "leaf", a.seasons],
-      ["Leap years lived in", "leap", stats.Leap.length],
+      ["Leap years lived in", "leap", leapYears(first, last)],
     ];
     note = "";
   } else if (view === "space") {
@@ -144,22 +141,25 @@ function render() {
     note =
       "Your age in planetary years, based on average orbits around the Sun.";
   } else {
-    cards = Object.entries(definitions).map(([type, definition]) => [
-      type + " years",
-      "hash",
-      stats[type].length,
-      definition,
-      stats[type].join(", ") || "None yet",
-    ]);
-    note =
-      "Calendar years from " +
-      birth.getFullYear() +
-      " through " +
-      now.getFullYear() +
-      ", inclusive. A year can belong to several groups.";
+    const groups = mathYears(first, last);
+    $("results").innerHTML = groups
+      .map(
+        ({ title, description, years }) => `
+        <article>
+          <h3><span>${title}</span><strong>${years.length}<span class="sr-only"> matching years</span></strong></h3>
+          <p>${description}</p>
+          <ul class="years" role="list">${years.map((y) => `<li>${y}</li>`).join("")}</ul>
+        </article>`,
+      )
+      .join("");
+    $("note").textContent = "";
+    $("mathIntro").textContent = groups.length
+      ? `${first}–${last} · ${plural(groups.length, "pattern")} with at least two matching years. A year can appear in several patterns.`
+      : "No repeats yet. A pattern appears once you’ve lived in two different calendar years that match it.";
+    return;
   }
   $("results").innerHTML = cards
-    .map(([label, symbol, value, description, list], i) => {
+    .map(([label, symbol, value, description], i) => {
       const [bg, fg] = palette[i % 6];
       return (
         '<article><h3><i style="--bg:' +
@@ -176,7 +176,6 @@ function render() {
         value.toLocaleString("en-US") +
         "</strong>" +
         (description ? "<p>" + description + "</p>" : "") +
-        (list ? "<p><b>" + list + "</b></p>" : "") +
         "</article>"
       );
     })

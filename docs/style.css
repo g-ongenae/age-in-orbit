@@ -375,7 +375,7 @@ button {
   padding-block: 40px;
 }
 @media (max-width: 727px) {
-  #results:not([data-view="space"]) article:first-child {
+  #results[data-view="time"] article:first-child {
     grid-column: span 2;
   }
   #results[data-view="time"] article:first-child strong {
@@ -395,7 +395,7 @@ button {
   nav {
     position: relative;
   }
-  nav:has(+ [data-view="time"]) #live {
+  nav:has(~ [data-view="time"]) #live {
     position: absolute;
     right: 8px;
     top: calc(100% + 20px);
@@ -421,4 +421,72 @@ button {
     padding: 9px 12px;
     font-size: 13px;
   }
+}
+#results[data-view="math"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+[data-view="math"] article h3 {
+  justify-content: space-between;
+  font-size: 18px;
+  color: #192a40;
+  margin: 0;
+}
+[data-view="math"] strong {
+  font-size: 20px;
+  line-height: 38px;
+  min-width: 38px;
+  text-align: center;
+  border-radius: 20px;
+  background: #e1effa;
+  color: #204e7b;
+}
+.years {
+  color: #192a40;
+  font-weight: 600;
+  line-height: 1.75;
+  border-top: 1px solid #edeae2;
+  padding-top: 12px;
+  margin: 0;
+  padding-left: 0;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 4px 14px;
+  list-style: none;
+}
+@media (max-width: 727px) {
+  [data-view="math"] article {
+    padding: 18px;
+  }
+  [data-view="math"] article p {
+    font-size: 15px;
+  }
+}
+
+nav:has(~ [data-view="math"]) #live {
+  display: none;
+}
+#mathIntro {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #455062;
+  margin: 0 0 18px;
+}
+[data-view="math"] article {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 12px;
+}
+[data-view="math"] article p {
+  margin: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
