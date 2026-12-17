@@ -475,7 +475,7 @@ nav:has(~ [data-view="math"]) #live {
 }
 [data-view="math"] article {
   display: grid;
-  grid-row: span 4;
+  grid-row: span 3;
   grid-template-rows: subgrid;
   row-gap: 12px;
 }
@@ -491,6 +491,7 @@ nav:has(~ [data-view="math"]) #live {
   white-space: nowrap;
 }
 article:has(.milestone) {
+  position: relative;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -498,17 +499,43 @@ article:has([aria-expanded="true"]) {
   border-color: #8197ac;
 }
 .milestone {
-  min-height: 0;
-  margin-top: 12px;
+  position: absolute;
+  inset: 0;
   padding: 0;
-  color: #536378;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.milestone-panel {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 8px;
+  top: calc(100% - 10px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3px 6px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: #192a40;
+  color: #fffefa;
+  box-shadow: 0 4px 12px #192a4026;
   font-size: 14px;
   font-weight: 500;
-  gap: 6px;
-  text-align: left;
-  border-radius: 4px;
-  flex-wrap: wrap;
-  -webkit-tap-highlight-color: transparent;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+}
+.milestone.above .milestone-panel {
+  top: auto;
+  bottom: calc(100% - 10px);
+  transform: translateY(4px);
+}
+.milestone[aria-expanded="true"] .milestone-panel {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  transform: none;
 }
 .milestone svg {
   width: 15px;
@@ -518,32 +545,25 @@ article:has([aria-expanded="true"]) {
   background: transparent;
 }
 .hint {
-  color: #205e54;
+  color: #9ce5cf;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.milestone > * {
-  visibility: hidden;
-  opacity: 0;
-}
-.milestone[aria-expanded="true"] > * {
-  visibility: visible;
-  opacity: 1;
-}
 @media (prefers-reduced-motion: no-preference) {
-  .milestone > * {
-    transition: opacity 120ms;
+  .milestone[aria-expanded="true"] .milestone-panel {
+    transition:
+      opacity 140ms,
+      transform 140ms;
   }
 }
 @media (max-width: 1000px) {
-  .milestone {
+  .milestone-panel {
     font-size: 13px;
-    gap: 3px 5px;
+    inset-inline: 3px;
+    padding-inline: 5px;
   }
   .hint {
     flex-basis: 100%;
-    padding-left: 20px;
-    min-height: 1.35em;
   }
 }
 

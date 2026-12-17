@@ -124,10 +124,11 @@ function attachHints(restore, now) {
       button.setAttribute("aria-expanded", "false");
       button.setAttribute("aria-controls", "hint" + i);
       button.innerHTML =
+        '<span class="milestone-panel">' +
         icon("clock") +
         '<span class="target"></span><span class="hint" id="hint' +
         i +
-        '"></span>';
+        '"></span></span>';
       button.querySelector(".target").textContent = label;
       button.querySelector(".hint").textContent = delay(date - now);
       card.append(button);
@@ -136,8 +137,15 @@ function attachHints(restore, now) {
         dismiss();
         markDiscovered();
         active = button;
-        button.setAttribute("aria-expanded", "true");
         refreshHint(paused || new Date());
+        const rect = card.getBoundingClientRect();
+        const spaceBelow = innerHeight - rect.bottom;
+        button.classList.toggle(
+          "above",
+          spaceBelow < button.firstElementChild.offsetHeight &&
+            rect.top > spaceBelow,
+        );
+        button.setAttribute("aria-expanded", "true");
         $("announcement").textContent = name + " · " + button.innerText;
       }
       card.onpointerenter = (e) => {
