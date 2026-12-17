@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Age in Orbit</title>
+    <link rel="icon" href="orbit.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1><img src="orbit.svg" width="42" height="42" alt="" />Age in Orbit</h1>
+      <button id="info"><span aria-hidden="true">?</span> How it works</button>
+    </header>
+    <main>
+      <section class="hero">
+        <canvas aria-hidden="true"></canvas>
+        <div class="copy">
+          <button id="edit">
+            <i data-icon="calendar"></i><span id="dateLabel"></span
+            ><i data-icon="edit"></i>
+          </button>
+          <h2 id="summary"></h2>
+          <p id="remainder"></p>
+          <p id="caption"></p>
+        </div>
+      </section>
+      <nav aria-label="Age formats">
+        <div id="views">
+          <button aria-pressed="true" data-view="time">
+            <i data-icon="clock"></i>Earth time
+          </button>
+          <button aria-pressed="false" data-view="space">
+            <i data-icon="orbit"></i>Solar system
+          </button>
+          <button aria-pressed="false" data-view="prime">
+            <i data-icon="hash"></i>Prime years
+          </button>
+        </div>
+        <button id="live" aria-label="Pause live updates">Live</button>
+      </nav>
+      <section id="results" aria-label="Age breakdown"></section>
+      <p id="note"></p>
+    </main>
+    <dialog id="editor" aria-labelledby="editTitle">
+      <form id="birthForm">
+        <h2 id="editTitle">When were you born?</h2>
+        <label
+          >Birth date<input
+            aria-describedby="error"
+            id="date"
+            type="date"
+            required
+            min="1800-01-01"
+        /></label>
+        <label
+          >Birth time (optional)<input
+            aria-describedby="error"
+            id="time"
+            type="time"
+        /></label>
+        <p>
+          Uses local time, starting at midnight if left blank. Your birthday
+          stays in this browser.
+        </p>
+        <p role="alert" id="error"></p>
+        <footer>
+          <button type="button" id="cancel">Cancel</button
+          ><button class="primary">Calculate age</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="about" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">How it works</h2>
+      <p>
+        Use the birthday button to enter or change your date. The example uses
+        January 1, 2000. Clear this site's browser data to forget your saved
+        birthday.
+      </p>
+      <p>
+        Years and months count completed anniversaries, using the last day of
+        shorter months. Days in the headline follow the local calendar. Total
+        days count 24-hour periods.
+      </p>
+      <p>
+        Each equinox or solstice after birth starts a new season. Times come
+        from
+        <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>
+        through 2200. Moon orbits use 27.3217 days, the Moon’s revolution
+        relative to the stars.
+      </p>
+      <p>
+        Planetary ages divide elapsed time by average orbital periods. Leap and
+        prime counts include any part of a calendar year you lived in.
+      </p>
+      <form method="dialog"><button class="primary">Got it</button></form>
+    </dialog>
+  </body>
+</html>

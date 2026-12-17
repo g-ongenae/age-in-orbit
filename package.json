@@ -1,0 +1,17 @@
+{
+  "name": "age-in-orbit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 4325 --bind 127.0.0.1 --directory docs",
+    "seasons": "node seasons.js",
+    "browser": "node browser-check.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "astronomy-engine": "^2.1.19",
+    "playwright": "^1.66.0"
+  }
+}

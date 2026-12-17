@@ -1,0 +1,10 @@
+[Unit]
+Description=Age in Orbit
+
+[Service]
+WorkingDirectory=%h/Documents/age-in-orbit/docs
+ExecStart=/usr/bin/python3 -m http.server 4325 --bind 127.0.0.1
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
