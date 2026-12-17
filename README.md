@@ -13,4 +13,7 @@ With Node 24, run `npm ci` and `npm test`. For the browser checks, install Firef
 - Calendar months clamp to the final day of a shorter month. Leap years and Math years include partial years. Math years shows only categories that match at least two distinct years, sorted by frequency. For prime classifications see [List of prime numbers](https://en.wikipedia.org/wiki/List_of_prime_numbers) and [2027 is prime year](https://community.wolfram.com/t/2027-is-prime-year/28811).
 - Seasons count equinoxes and solstices strictly after birth through the current instant. Run `npm run seasons` to regenerate the 1800–2200 UTC table with [Astronomy Engine](https://github.com/cosinekitty/astronomy).
 - Orbital ages are estimates using average sidereal periods, including [27.3217 days per lunar orbit](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html). Earth years on the solar system tab are fractional orbits. The headline counts completed birthdays.
-- DM Sans and Fraunces Latin variable fonts are self-hosted with their OFL licenses.
+
+## License
+
+Age in Orbit is released under the [MIT License](LICENSE). The self-hosted [DM Sans](docs/dm-sans-LICENSE.txt) and [Fraunces](docs/fraunces-LICENSE.txt) fonts retain their SIL Open Font Licenses.
