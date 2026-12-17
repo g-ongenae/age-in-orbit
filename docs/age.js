@@ -11,6 +11,7 @@ export const planets = {
   Neptune: 60182,
 };
 export const day = 86400000;
+export const moonDays = 27.3217;
 const boundaries = seasons.flat();
 export function leapYears(first, last) {
   let count = 0;
@@ -51,6 +52,8 @@ export function age(birth, now) {
     seconds,
     seasons: boundaries.filter((t) => t > birth && t <= now).length,
     nextBirthday,
+    nextMonth: shift(birth, months + 1),
+    nextSeason: boundaries.find((t) => t > now),
     daysUntilBirthday: (civilDate(nextBirthday) - civilDate(now)) / day,
   };
 }

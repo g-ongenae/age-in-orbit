@@ -41,8 +41,10 @@
         <button id="live" aria-label="Pause live updates">Live</button>
       </nav>
       <p id="mathIntro" role="status" hidden></p>
+      <span class="sr-only" role="status" id="announcement"></span>
       <section id="results" aria-label="Age breakdown"></section>
       <p id="note"></p>
+      <p id="milestoneTip" role="status"></p>
     </main>
     <dialog id="editor" aria-labelledby="editTitle">
       <form id="birthForm">
@@ -78,6 +80,11 @@
         Use the birthday button to enter or change your date. The example uses
         January 1, 2000. Clear this site's browser data to forget your saved
         birthday.
+      </p>
+      <p>
+        Hover over a tile, focus it with the keyboard or tap it to see how long
+        until the next milestone. Seconds through weeks use round totals.
+        Planetary milestones mark whole orbits.
       </p>
       <p>
         Years and months count completed anniversaries, using the last day of

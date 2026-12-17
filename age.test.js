@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { age, leapYears } from "./docs/age.js";
+import { delay, elapsedTarget, timeTargets } from "./docs/milestones.js";
+import { age, day, leapYears } from "./docs/age.js";
 import seasons from "./docs/seasons.js";
 
 import { mathYears, categories } from "./docs/math.js";
@@ -98,4 +99,30 @@ test("near misses and prime neighbors beyond the selected years", () => {
   assert.ok(!tests["Consecutive cubes"](1728));
   assert.ok(!tests["Split squares"](2026));
   assert.deepEqual(mathYears(1999, 2000), []);
+});
+
+test("round milestones advance at the exact boundary", () => {
+  const birth = new Date(2000, 0, 1, 13, 30);
+  const target = birth.getTime() + 10000 * day;
+  const days = (t) => elapsedTarget(birth, new Date(t), day, 1000, "days");
+  assert.deepEqual(days(target - 1), ["10,000 days", target]);
+  assert.deepEqual(days(target), ["11,000 days", target + 1000 * day]);
+  assert.equal(delay(1), "in 1s");
+  assert.equal(delay(61000), "in 1m 1s");
+  assert.equal(delay(day + 7200000), "in 1d 2h");
+});
+
+test("calendar milestones follow local anniversaries and actual season boundaries", () => {
+  const birth = new Date(2000, 0, 31, 12, 30);
+  const targets = (now) => timeTargets(birth, now, age(birth, now));
+  assert.deepEqual(
+    targets(new Date(2023, 1, 1))[5][1],
+    new Date(2023, 1, 28, 12, 30),
+  );
+  assert.equal(targets(new Date(seasons[224][0]))[7][1], seasons[224][1]);
+  assert.deepEqual(targets(new Date(2096, 0, 1))[8][1], new Date(2104, 0, 1));
+  assert.equal(
+    mathYears(1990, 2026).find((g) => g.title === "Prime years").nextYear,
+    2027,
+  );
 });
