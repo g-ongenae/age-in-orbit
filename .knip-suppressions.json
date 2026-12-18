@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "suppressions": {
+    "package.json": {
+      "devDependencies": {
+        "@fontsource-variable/dm-sans": {},
+        "@fontsource-variable/fraunces": {}
+      }
+    }
+  }
+}
