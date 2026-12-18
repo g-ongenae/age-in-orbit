@@ -10,12 +10,14 @@
     "browser": "node browser-check.js",
     "lint": "oxlint --deny-warnings",
     "format": "oxfmt --write",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "knip": "knip"
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource-variable/fraunces": "^5.3.2",
     "astronomy-engine": "^2.1.19",
+    "knip": "^6.56.2",
     "oxfmt": "0.67.0",
     "oxlint": "1.82.0",
     "playwright": "^1.66.0"
